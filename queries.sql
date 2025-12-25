@@ -15,5 +15,5 @@ SELECT * FROM vehicles  AS v WHERE NOT EXISTS(
 
 SELECT * FROM vehicles WHERE status = 'available' AND type='car';
 
-SELECT v.name, COUNT(*) AS total_bookings FROM bookings AS b
+SELECT v.name as vehicle_name, COUNT(*) AS total_bookings FROM bookings AS b
 INNER JOIN vehicles AS v USING (vehicle_id) GROUP BY v.name HAVING COUNT(*)>2;
